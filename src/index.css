@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #080c16;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Nexus SMM Cyan-to-Purple Gradient Border Surface (matches user reference photos) */
+.nexus-gradient-border {
+  position: relative;
+  background: linear-gradient(145deg, rgba(17, 25, 43, 0.94), rgba(12, 18, 32, 0.96));
+  border-radius: 1rem;
+}
+
+.nexus-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.85) 0%, rgba(99, 102, 241, 0.45) 50%, rgba(192, 38, 211, 0.85) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nexus-card {
+  background: rgba(16, 23, 39, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 1rem;
+}
+
+.nexus-gradient-text {
+  background: linear-gradient(95deg, #22d3ee 0%, #60a5fa 48%, #c084fc 80%, #d946ef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nexus-cta-gradient {
+  background: linear-gradient(95deg, #22d3ee 0%, #6366f1 52%, #c026d3 100%);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+}
+
+.nexus-cta-gradient:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 28px -6px rgba(56, 189, 248, 0.45), 0 8px 24px -8px rgba(192, 38, 211, 0.45);
+}
+
+.nexus-cta-gradient:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.nexus-mesh-bg {
+  background-color: #080c16;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 72% 28%, rgba(168, 85, 247, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 22% 18%, rgba(34, 211, 238, 0.12), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 80% 80%, rgba(192, 38, 211, 0.08), transparent 65%);
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a101d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23304c;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33456b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

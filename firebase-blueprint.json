@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, wallet balance, VIP discount tier, and reseller API settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "balance": {
+          "type": "number"
+        },
+        "totalSpent": {
+          "type": "number"
+        },
+        "totalOrders": {
+          "type": "number"
+        },
+        "vipTier": {
+          "type": "string",
+          "enum": ["Standard", "VIP", "Agency"]
+        },
+        "vipDiscountPct": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "BDT"]
+        },
+        "resellerApiKey": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referralCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "balance",
+        "totalSpent",
+        "totalOrders",
+        "vipTier",
+        "vipDiscountPct",
+        "currency",
+        "resellerApiKey",
+        "referralCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SmmOrder": {
+      "title": "SmmOrder",
+      "description": "An SMM order placed by a user and synced with the upstream NSBoostBD provider.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "providerOrderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "link": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "charge": {
+          "type": "number"
+        },
+        "startCount": {
+          "type": "number"
+        },
+        "remains": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "In Progress", "Processing", "Completed", "Partial", "Canceled"]
+        },
+        "refillAvailable": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["live", "simulated"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "orderNumber",
+        "providerOrderId",
+        "platform",
+        "category",
+        "serviceId",
+        "serviceName",
+        "link",
+        "quantity",
+        "charge",
+        "startCount",
+        "remains",
+        "status",
+        "refillAvailable",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DepositRecord": {
+      "title": "DepositRecord",
+      "description": "A wallet funding transaction made by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "bonusAmount": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["USDT (TRC-20)", "Credit / Debit Card", "PayPal", "Bank Transfer"]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "Pending"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "amount",
+        "bonusAmount",
+        "method",
+        "reference",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "A customer support ticket opened by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Order Issue", "Refill Request", "Payment / Funds", "API Support", "General"]
+        },
+        "orderRef": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "Answered", "Resolved"]
+        },
+        "replyCount": {
+          "type": "number"
+        },
+        "lastReply": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "subject",
+        "category",
+        "orderRef",
+        "message",
+        "status",
+        "replyCount",
+        "lastReply",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile containing PII (email), wallet balance, VIP tier, and reseller API settings."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/SmmOrder" },
+      "description": "User-owned SMM orders synced with NSBoostBD."
+    },
+    "/users/{userId}/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRecord" },
+      "description": "User-owned deposit history records."
+    },
+    "/users/{userId}/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "User-owned support tickets."
+    }
+  }
+}
